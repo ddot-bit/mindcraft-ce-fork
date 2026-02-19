@@ -2,11 +2,11 @@ version: '3.8'
 
 services:
   app:
-    image: node:latest
+    image: node:18.17.0  # Use stable Node v18.17.0 instead of latest
     working_dir: /app
     volumes:
       - .:/app
-    command: node main.js
+    command: sh -c "npm rebuild && node main.js"  # Rebuild native modules for Linux
     ports:
       - "3000-3003:3000-3003" # see the view from the camera mounted on your bot head: http://localhost:3000/
 

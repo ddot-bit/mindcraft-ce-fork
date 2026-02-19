@@ -1,14 +1,19 @@
 import { Vec3 } from 'vec3';
-import { Camera } from "./camera.js";
 import fs from 'fs';
 
 export class VisionInterpreter {
     constructor(agent, allow_vision) {
         this.agent = agent;
         this.allow_vision = allow_vision;
-        this.fp = './bots/'+agent.name+'/screenshots/';
+        this.fp = './bots/' + agent.name + '/screenshots/';
         if (allow_vision) {
-            this.camera = new Camera(agent.bot, this.fp);
+            // Lazy load Camera to avoid loading gl module when vision is disabled
+            import("./camera.js").then(({ Camera }) => {
+                this.camera = new Camera(agent.bot, this.fp);
+            }).catch(err => {
+                console.warn('Failed to load camera module (vision will be disabled):', err.message);
+                this.allow_vision = false;
+            });
         }
     }
 
@@ -56,7 +61,7 @@ export class VisionInterpreter {
         const bot = this.agent.bot;
         const maxDistance = 128; // Maximum distance to check for blocks
         const targetBlock = bot.blockAtCursor(maxDistance);
-        
+
         if (targetBlock) {
             return `Block at center view: ${targetBlock.name} at (${targetBlock.position.x}, ${targetBlock.position.y}, ${targetBlock.position.z})`;
         } else {
