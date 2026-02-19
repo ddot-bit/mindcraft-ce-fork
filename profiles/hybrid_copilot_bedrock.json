@@ -1,0 +1,13 @@
+{
+    "name": "hybrid-bot",
+    "model": {
+        "api": "github_copilot",
+        "model": "claude-sonnet-4.5",
+        "url": "http://localhost:4141"
+    },
+    "embedding": {
+        "api": "bedrock",
+        "model": "amazon.titan-embed-text-v2:0",
+        "url": "us-west-2"
+    }
+}

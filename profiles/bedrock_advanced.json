@@ -1,0 +1,31 @@
+{
+    "name": "bedrock-advanced",
+    "model": {
+        "api": "bedrock",
+        "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "url": "us-west-2",
+        "params": {
+            "maxTokens": 8192,
+            "temperature": 0.7,
+            "topP": 0.9
+        }
+    },
+    "code_model": {
+        "api": "bedrock",
+        "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "url": "us-west-2",
+        "params": {
+            "temperature": 0.3
+        }
+    },
+    "vision_model": {
+        "api": "bedrock",
+        "model": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+        "url": "us-west-2"
+    },
+    "embedding": {
+        "api": "bedrock",
+        "model": "amazon.titan-embed-text-v2:0",
+        "url": "us-west-2"
+    }
+}

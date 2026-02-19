@@ -82,6 +82,7 @@ You can use your GitHub Copilot subscription to access various AI models includi
 
 1. Install the copilot-api proxy globally:
    ```bash
+   nvm use 20.20.0
    npm install -g copilot-api
    ```
 
